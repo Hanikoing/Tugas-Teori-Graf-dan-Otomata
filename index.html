@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSM Simulator</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">⚙</span>
+            <span>FSM <b>Simulator</b></span>
+        </div>
+
+        <div class="navbar-info">
+            Teori Bahasa dan Otomata
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Header -->
+        <section class="page-header">
+            <div>
+                <h1>Finite State Machine Simulator</h1>
+                <p>
+                    Buat, visualisasikan, dan simulasikan
+                    mesin DFA dan NFA secara interaktif.
+                </p>
+            </div>
+
+            <div class="mode-selector">
+                <label for="machineType">Jenis Mesin</label>
+                <select id="machineType">
+                    <option value="DFA">DFA</option>
+                    <option value="NFA">NFA</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Workspace -->
+        <section class="workspace">
+
+            <!-- Panel Input -->
+            <div class="panel input-panel">
+                <div class="panel-header">
+                    <h2>Definisi Mesin</h2>
+                    <span class="panel-icon">⌨</span>
+                </div>
+
+                <p class="description">
+                    Masukkan definisi formal finite state machine.
+                </p>
+
+                <label for="states">Himpunan State (Q)</label>
+                <input
+                    type="text"
+                    id="states"
+                    placeholder="Contoh: q0, q1, q2"
+                >
+
+                <label for="alphabet">Himpunan Input (Σ)</label>
+                <input
+                    type="text"
+                    id="alphabet"
+                    placeholder="Contoh: a, b"
+                >
+
+                <label for="initialState">State Awal (q0)</label>
+                <input
+                    type="text"
+                    id="initialState"
+                    placeholder="Contoh: q0"
+                >
+
+                <label for="finalStates">State Akhir (F)</label>
+                <input
+                    type="text"
+                    id="finalStates"
+                    placeholder="Contoh: q2"
+                >
+
+                <label for="transitions">Fungsi Transisi (δ)</label>
+                <textarea
+                    id="transitions"
+                    rows="7"
+                    placeholder="Contoh:
+q0,a,q1
+q0,b,q0
+q1,a,q2
+q1,b,q0"
+                ></textarea>
+
+                <p class="input-hint">
+                    Format transisi: state_asal, simbol, state_tujuan.
+                    Satu transisi per baris.
+                </p>
+
+                <button id="buildMachine" class="btn-primary">
+                    Buat Diagram Mesin
+                </button>
+
+                <button id="loadExample" class="btn-secondary">
+                    Muat Contoh
+                </button>
+            </div>
+
+            <!-- Panel Diagram -->
+            <div class="panel diagram-panel">
+                <div class="panel-header">
+                    <h2>Visualisasi Diagram</h2>
+                    <span class="status-badge" id="machineStatus">
+                        Belum Dibuat
+                    </span>
+                </div>
+
+                <div class="diagram-area" id="diagramArea">
+                    <div class="empty-state">
+                        <div class="empty-icon">◎</div>
+                        <h3>Belum Ada Diagram</h3>
+                        <p>
+                            Masukkan definisi mesin, kemudian klik
+                            "Buat Diagram Mesin".
+                        </p>
+                    </div>
+                </div>
+
+                <div class="diagram-legend">
+                    <div>
+                        <span class="legend-circle normal"></span>
+                        State Biasa
+                    </div>
+
+                    <div>
+                        <span class="legend-circle final"></span>
+                        State Akhir
+                    </div>
+
+                    <div>
+                        <span class="legend-circle active"></span>
+                        State Aktif
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Simulator -->
+        <section class="panel simulator-panel">
+
+            <div class="panel-header">
+                <h2>Simulator Pengujian String</h2>
+                <span class="panel-icon">▶</span>
+            </div>
+
+            <div class="simulator-content">
+
+                <div class="string-input">
+                    <label for="testString">Masukkan String Uji</label>
+                    <input
+                        type="text"
+                        id="testString"
+                        placeholder="Contoh: aabb"
+                    >
+                </div>
+
+                <div class="simulation-buttons">
+                    <button id="startBtn" class="btn-primary">
+                        ▶ Start / Reset
+                    </button>
+
+                    <button id="backwardBtn" class="btn-secondary">
+                        ◀ Step Backward
+                    </button>
+
+                    <button id="forwardBtn" class="btn-secondary">
+                        Step Forward ▶
+                    </button>
+
+                    <button id="runAllBtn" class="btn-success">
+                        ▶▶ Run All
+                    </button>
+                </div>
+
+                <div class="simulation-progress">
+                    <div>
+                        <span>Posisi Input:</span>
+                        <b id="position">0 / 0</b>
+                    </div>
+
+                    <div>
+                        <span>State Aktif:</span>
+                        <b id="activeState">-</b>
+                    </div>
+                </div>
+
+                <div class="input-display">
+                    <label>Visualisasi String</label>
+                    <div id="stringVisualization">
+                        Belum ada simulasi.
+                    </div>
+                </div>
+
+                <div id="result" class="result-box">
+                    Menunggu simulasi...
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>FSM Simulator | Project Teori Bahasa dan Otomata</p>
+            <p>HTML • CSS • JavaScript</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
